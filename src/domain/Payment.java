@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 
 /**
  * Represents a payment transaction completed for a parking ticket
- * Stores transaction identification, total amoun, timestamp, and payment method used.
+ * Stores transaction identification, total amount, timestamp, and payment method used.
  */
 public class Payment implements Serializable {
     private static final long serialVersionUID = 1L;

@@ -18,9 +18,9 @@ public class ParkingTicket implements Serializable {
     private Customer customer;
     private LocalDateTime entryTime;
     private LocalDateTime exitTime;
-    private String status;
+    private String status; // "ACTIVE" or "CLOSED"
     private double totalFee;
-    private Payment payment;
+  
 
     /**
      * Default constructor required for binary serialization
@@ -40,7 +40,7 @@ public class ParkingTicket implements Serializable {
         this.status = "ACTIVE";
         this.totalFee = 0.0;
         this.exitTime = null;
-        this.payment = null;        
+          
     }
 
     /**
@@ -102,7 +102,7 @@ public class ParkingTicket implements Serializable {
     /**
      * Generates a payment transaction for this ticket
      */
-    public Payment generatePayment(String paymentId, String paymentMethod, double hourlyRate){
+    public Payment generatePayment(String paymentId, String paymentMethod, double hourlyRate, double helmetLockerFee){
         if (paymentId == null || paymentId.isBlank()) {
             throw new IllegalArgumentException("Payment id cannot be empty");
         }
@@ -116,13 +116,10 @@ public class ParkingTicket implements Serializable {
             this.exitTime = LocalDateTime.now();
         }
         
-        if (this.totalFee <= 0) {
-            calculateTotalFee(hourlyRate);
-        }
+        this.totalFee = calculateTotalFee(hourlyRate, helmetLockerFee);
+        this.status = "CLOSED";
 
-        this.payment = new Payment(paymentId, this.totalFee, LocalDateTime.now(), paymentMethod);
-        this.status = "PAID";
-        return  this.payment;
+        return  new Payment(paymentId, this.totalFee, this.exitTime, paymentMethod);
     }
 
     //Getters and setters
@@ -182,7 +179,7 @@ public class ParkingTicket implements Serializable {
         this.entryTime = entryTime;
     }
 
-    public LocalDateTime getExitTyme(){
+    public LocalDateTime getExitTime(){
         return exitTime;
     }
 
@@ -212,11 +209,4 @@ public class ParkingTicket implements Serializable {
         this.totalFee = totalFee;
     }
 
-    public Payment getPayment(){
-        return payment;
-    }
-
-    public void setPayment(Payment payment){
-        this.payment = payment;
-    }
 }

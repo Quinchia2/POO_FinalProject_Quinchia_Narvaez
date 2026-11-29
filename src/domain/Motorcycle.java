@@ -20,8 +20,8 @@ public class Motorcycle extends Vehicle{
     /**
      * Parameterized constructor to initialize a Motorcycle object.
      */
-    public Motorcycle(String licesePlate, String brand, String color, boolean helmetLockerRequested){
-        super(licesePlate, brand, color);
+    public Motorcycle(String licensePlate, String brand, String color, boolean helmetLockerRequested){
+        super(licensePlate, brand, color);
         this.helmetLockerRequested = helmetLockerRequested;
     }
 

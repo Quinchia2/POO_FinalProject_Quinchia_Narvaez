@@ -148,7 +148,7 @@ public class ParkingLot implements Serializable {
 
         //Validation: Verify vehicle does not already have an active entry
         if (findActiveTicketByPlate(vehicle.getLicensePlate()) != null) {
-            throw new IllegalArgumentException("Vehicle with license plate " + vehicle.getLicensePlate() + " alredy has an active entry in the facility");
+            throw new IllegalArgumentException("Vehicle with license plate " + vehicle.getLicensePlate() + " already has an active entry in the facility");
         }
 
         String requiredSpotType = "CAR";
@@ -192,14 +192,14 @@ public class ParkingLot implements Serializable {
 
         ParkingTicket targetTicket = null;
         for(ParkingTicket t: tickets){
-            if (t.getTicketId().equals(ticketId) && "ACTIVE".equals(t.getStatus())) {
+            if (t.getTicketId().equalsIgnoreCase(ticketId) && "ACTIVE".equals(t.getStatus())) {
                 targetTicket = t;
                 break;
             }
         }
 
         if (targetTicket != null) {
-            Payment p = targetTicket.generatePayment(paymentId, paymentMethod, this.hourlyRate);
+            Payment p = targetTicket.generatePayment(paymentId, paymentMethod, this.hourlyRate, this.helmetLockerFee);
             this.payments.add(p);
             if (targetTicket.getSpot() != null) {
                 targetTicket.getSpot().setOccupied(false);
