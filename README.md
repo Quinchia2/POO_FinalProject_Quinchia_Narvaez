@@ -222,7 +222,8 @@ classDiagram
 
 | Entity | Supported CRUD Operations | Business Restrictions & Consistency Safeguards |
 | :--- | :--- | :--- |
-| *ParkingSpot* | Create, Read, Update State | Spots cannot be destroyed if referenced by active tickets or currently occupied. |
-| *Customer* | Create, Read | Customer records are retained to link historical tickets accurately. |
-| *ParkingTicket* | Create, Read, Close (Update Status) | Immutable historical records; once marked as PAID, cannot be modified or re-billed. |
-| *Payment* | Create, Read | Immutable financial transaction logs preserved fo
+| **ParkingSpot** | Create, Read, Update State | Spots cannot be destroyed if referenced by active tickets or currently occupied. |
+| **Customer** | Create, Read | Customer records are retained to link historical tickets accurately. |
+| **ParkingTicket** | Create, Read, Close (Update Status) | Immutable historical records; once marked as CLOSED, cannot be modified or re-billed. |
+| **Payment** | Create, Read | Immutable financial transaction logs preserved for audit trails and revenue reporting. |
+| **Vehicle** | Create, Read | Vehicles cannot have duplicate active entries, entry is blocked if an active ticket already exists for the license plate. |
