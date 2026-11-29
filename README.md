@@ -1,85 +1,131 @@
 # Smart Parking System - Final Project POO
 
-## Integrantes 
+## Team Members
 * **Daniel Sebastian Narvaez Muñoz** - Código: `75276` - Github: `@DanielSebastianN`
 * **David Quinchia Morcillo** - Código: `75456` - Github: `@Quinchia2`
 
-## Descripción general del sistema
-Este sistema de gestión interna diseñado para que los operadores y administradores de un parqueadero automaticen y controlen las operaciones diarias del garaje. Desarrollado bajo los principios de la programación orientada a objetos en java, el sistema gestiona la asignación de espacios, la emisión de tiquetes al ingresar un vehículo, el cálculo dinámico de tarifas y la generación de recibos de pago a la salida.
+## System Overview 
+The Smart Parking System is an internal operational Command-Line application developed for parking facility operators and administrators to manage daily garage operations. Built entirely in java 25 LTS adhering to Object-Oriented Programming principles and layered architecture (ui, domain, data), the system automates parking spot allocation, ticket issuance, dynamic billing, customer registration, and accounting data exports.
 
-## Instrucciones de ejecución 
-### Prerrequisitos 
-* **Java development kit (JDK 25 LTS)** o superior instalado.
-* **Git** instalado para la gestión del repositorio.
+## Instructions to build and run
+### Prerequisites
+* **Java development kit (JDK 25 LTS)** or higher installed.
+* **Git** installed for version control.
 
 ---
 
-### Pasos para ejecutar 
+### Execution Steps
 
-1. **Clonar el repositorio**:
+1. **Clone the repository:**:
    ```bash
    git clone https://github.com/Quinchia2/POO_FinalProject_Quinchia_Narvaez
    cd POO_FinalProject_Quinchia_Narvaez
    ```
 
-2. **Compilar el código fuente**:
+2. **Compile the source code:**:
    ```bash
    javac -d bin src/**/*.java
    ```
 
-3. **Ejecutar el sistema**:
+3. **Run the application:**:
    ```bash
    java -cp bin ui.Main
    ```
 ---
 
-## Ejemplo de entrada / salida
+## Input / Output Example
 
+### 1. First-time Facility setup
+```text
+--- First-time setup - Smart Parking System ---
+Enter parking facility name: Central Smart Garage
+Enter hourly rate ($): 5.0
+Enter helmet locker fee ($): 2.0
+
+--Initial capacity setup--
+Enter number of CAR spots to create: 2
+Enter numbre of MOTORCYCLE spots to create: 1
+Enter number of ELECTRIC spots to create: 1
+
+Facility configuration completed and saved successfully
+```
+
+### 2. Main menu and Vehicle entry
 ```text
 ---Smart parking system - Main menu---
-1. Register vehicle entry
-2. Process vehicle exit & payment
-3. View occupied parking spots
-4. Generate csv daily report
-5. Exit system
-Select an option: 1
+Facility name: Central Smart Garage
+Hourly rate: $5.00 / hour
+Helmet Locker Fee: $2.00
+Occupancy: 0.0%
 
---Vehicle entry registration--
+1. Register vehicle entry
+2. Process Vehicle exit and payment
+3. View parking occupancy
+4. Search Active vehicle by license plate
+5. Registered new customer
+6. Add new parking spot
+7. Export operational reports (CSV)
+8. Save and exit
+Select an option (1-8): 1
+
+--Vehicle entry--
 Enter license plate: ABC-123
 Enter brand: Tesla
-Enter color: Red
-Select vehicle type (1. Car, 2. Motorcycle, 3. Electric vehicle): 3
-Is charging required? (true/false): true
+Enter Color: Red
+Select vehicle type:
+ 1. Car
+ 2. Motorcycle
+ 3. Electric vehicle
+Option: 3
+Enter number of Doors: 4
+Requires Charging station?
+ 1. Yes
+ 2. No
+Option: 1
+Enter customer Id: CUST-01
+Customer not found. Creating new customer profile
+Enter customer name: John Doe
+Enter customer email: john@example.com
+New customer registered successfully
 
-[Decision support] Optimal spot found: Spot E-02 (Electric charging station)
-Ticket T-1001 Issued successfully
-Entry time: 2026-11-22 14:00
+Ticket issued successfully
+ Ticket Id: TCK-1
+ Spot id: E-01
+ Spot type: ELECTRIC
+```
 
+### 3. Processing vehicle exit and payment
+```text
 ---Smart parking system - Main menu---
+Facility name: Central Smart Garage
+Hourly rate: $5.00 / hour
+Helmet Locker Fee: $2.00
+Occupancy: 25.0%
+
 1. Register vehicle entry
-2. Process vehicle exit & payment
-3. View occupied parking spots
-4. Generate csv daily report
-5. Exit system
-Select an option: 2
+2. Process Vehicle exit and payment
+3. View parking occupancy
+4. Search Active vehicle by license plate
+5. Registered new customer
+6. Add new parking spot
+7. Export operational reports (CSV)
+8. Save and exit
+Select an option (1-8): 2
 
---Vehicle exit & payment--
-Enter ticket ID or license plate: ABC-123
-Entry time: 2026-11-22 14:00
-Exit time: 2026-11-22 16:30
-Total duration: 2 hours 30 mins (Billed as 3 hours)
-Vehicle Type: Electric vehicle (Base rate: $5.000/h x 1.2 multiplier)
+--Vehicle exit and payment--
+Enter ticket Id to process: TCK-1
+Ticket found Duration: 2.5 hour(s)  | Total amount Due: $12.50
+Select payment method (CASH / CREDIT_CARD / APP): CREDIT_CARD
 
-Total fee calculated: $18.000
-Select payment method (1. Cash, 2. Credit card, 3. Transfer): 2
-Processing payment... Succes
-Spot E-02 is now VACANT
-Receipt PAY-5001 generated succesfully
+Payment processed successfully
+ Payment id: PAY-1
+ Amount paid: $12.50
+ Spot E-01 is now Free
 ```
 
 ---
 
-## Diagrama de clases
+## Domain Class Diagram (Mermaid)
 ```mermaid
 classDiagram
     direction TB
