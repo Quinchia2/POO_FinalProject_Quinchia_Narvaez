@@ -179,6 +179,12 @@ classDiagram
         -String customerId
         -String name
         -String email
+        +getCustomerId() String
+        +setCustomerId(String customerId)
+        +getName() String
+        +setName(String name)
+        +getEmail() String
+        +setEmail(String email)
     }
 
     class Payment {
@@ -186,6 +192,14 @@ classDiagram
         -double amount
         -LocalDateTime paymentDate
         -String paymentMethod
+        +getPaymentId() String
+        +setPaymentId(String paymentId)
+        +getAmount() double
+        +setAmount(double amount)
+        +getPaymentDate() LocalDateTime
+        +setPaymentDate(LocalDateTime paymentDate)
+        +getPaymentMethod() String
+        +setPaymentMethod(String paymentMethod)
     }
 
     class ParkingLot {
@@ -207,7 +221,7 @@ classDiagram
 
     ParkingLot "1" *-- "*" ParkingSpot : spots
     ParkingLot "1" *-- "*" ParkingTicket : tickets
-    ParkingLot "1" *-- "*" Customer : customers
+    ParkingLot "1" --> "*" Customer : customers
     ParkingLot "1" *-- "*" Payment : payments
 
     ParkingTicket "1" --> "1" Vehicle : vehicle
