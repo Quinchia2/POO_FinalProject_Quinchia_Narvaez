@@ -128,113 +128,101 @@ Payment processed successfully
 ## Domain Class Diagram (Mermaid)
 ```mermaid
 classDiagram
-    direction TB
     class Vehicle {
         <<abstract>>
-        #String licensePlate
-        #String brand
-        #String color
-        +Vehicle()
+        -String licensePlate
+        -String brand
+        -String color
         +getLicensePlate() String
-        +setLicensePlate(String licensePlate) void
         +getBrand() String
-        +setBrand(String brand) void
         +getColor() String
-        +setColor(String color) void
     }
 
-class Car {
+    class Car {
         -int doorsQuantity
-        +Car()
         +getDoorsQuantity() int
-        +setDoorsQuantity(int doorsQuantity) void
     }
 
-class Motorcycle {
+    class Motorcycle {
         -boolean helmetLockerRequested
-        +Motorcycle()
         +hasHelmetLockerRequested() boolean
-        +setHelmetLockerRequested(boolean requested) void
     }
 
-class ElectricVehicle {
+    class ElectricVehicle {
         -boolean requiresCharging
-        +ElectricVehicle()
         +requiresCharging() boolean
-        +setRequiresCharging(boolean charging) void
     }
 
-class ParkingSpot {
+    class ParkingSpot {
         -String spotId
         -String spotType
         -boolean occupied
-        -boolean isWide
-        +ParkingSpot()
+        -boolean wide
         +isOccupied() boolean
-        +setOccupied(boolean occupied) void
+        +setOccupied(boolean occupied)
         +isWide() boolean
     }
 
-class ParkingTicket {
-       -String ticketId
-       -LocalDateTime entryTime
-       -LocalDateTime exitTime
-       -String status
-       -double totalFee
-       +ParkingTicket()
-       +calculateDurationInHours() double
-       +calculateTotalFee() double
-       +generatePayment() Payment
-   }
+    class ParkingTicket {
+        -String ticketId
+        -LocalDateTime entryTime
+        -LocalDateTime exitTime
+        -String status
+        -double totalFee
+        +calculateDurationInHours() double
+        +calculateTotalFee(double hourlyRate) double
+        +calculateTotalFee(double hourlyRate, double helmetLockerFee) double
+        +generatePayment(String paymentId, String paymentMethod, double hourlyRate, double helmetLockerFee) Payment
+    }
 
-class Customer {
-       -String customerId
-       -String name
-       -String email
-       +Customer()
-       +getCustomerId() String
-       +getName() String
-       +getEmail() String
-   }
+    class Customer {
+        -String customerId
+        -String name
+        -String email
+    }
 
-class Payment {
-       -String paymentId
-       -double amount
-       -LocalDateTime paymentDate
-       -String paymentMethod
-       +Payment()
-       +getPaymentId() String
-       +getAmount() double
-       +getPaymentDate() LocalDateTime
-       +setPaymentMethod(String method) void
-   }
+    class Payment {
+        -String paymentId
+        -double amount
+        -LocalDateTime paymentDate
+        -String paymentMethod
+    }
 
-class ParkingLot {
-       -String name
-       -double hourlyRate
-       -List~ParkingSpot~ spots
-       -List~ParkingTicket~ tickets
-       -List~Customer~ customers
-       -List~Payment~ payments
-       +ParkingLot()
-       +addSpot(ParkingSpot spot) void
-       +registerCustomer(Customer customer) void
-       +issueTicket() ParkingTicket
-       +processPayment() Payment
-       +findOptimalSpot() ParkingSpot
-       +calculateOccupancyRate() double
-   }
-   Vehicle <|-- Car
-   Vehicle <|-- Motorcycle
-   Car <|-- ElectricVehicle
+    class ParkingLot {
+        -String name
+        -double hourlyRate
+        -double helmetLockerFee
+        +addSpot(ParkingSpot spot)
+        +registerCustomer(Customer customer)
+        +findActiveTicketByPlate(String licensePlate) ParkingTicket
+        +findOptimalSpot(String spotType, Vehicle vehicle) ParkingSpot
+        +issueTicket(String ticketId, Vehicle vehicle, Customer customer) ParkingTicket
+        +processPayment(String ticketId, String paymentId, String paymentMethod) Payment
+        +calculateOccupancyRate() double
+    }
 
-   ParkingLot "1" *-- "*" ParkingSpot : manages
-   ParkingLot "1" *-- "*" ParkingTicket : registers
-   ParkingLot "1" *-- "*" Payment : collects
-   ParkingLot "1" --> "*" Customer : stores
+    Vehicle <|-- Car
+    Vehicle <|-- Motorcycle
+    Car <|-- ElectricVehicle
 
-   ParkingTicket "*" --> "1" Vehicle : vehicle
-   ParkingTicket "*" --> "1" ParkingSpot : spot
-   ParkingTicket "*" --> "1" Customer : customer
-   ParkingTicket "1" --> "0..1" Payment : payment
+    ParkingLot "1" *-- "*" ParkingSpot : spots
+    ParkingLot "1" *-- "*" ParkingTicket : tickets
+    ParkingLot "1" *-- "*" Customer : customers
+    ParkingLot "1" *-- "*" Payment : payments
+
+    ParkingTicket "1" --> "1" Vehicle : vehicle
+    ParkingTicket "1" --> "1" ParkingSpot : spot
+    ParkingTicket "1" --> "0..1" Customer : customer
+    ParkingTicket "1" --> "0..1" Payment : payment
 ```
+
+---
+
+## CRUD Operations & Business Safeguards
+
+| Entity | Supported CRUD Operations | Business Restrictions & Consistency Safeguards |
+| :--- | :--- | :--- |
+| *ParkingSpot* | Create, Read, Update State | Spots cannot be destroyed if referenced by active tickets or currently occupied. |
+| *Customer* | Create, Read | Customer records are retained to link historical tickets accurately. |
+| *ParkingTicket* | Create, Read, Close (Update Status) | Immutable historical records; once marked as PAID, cannot be modified or re-billed. |
+| *Payment* | Create, Read | Immutable financial transaction logs preserved fo
